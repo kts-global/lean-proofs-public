@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying paper."
+title: "Jacobs Geometry: Lean 4 Mathematical Proof Library"
+type: software
+authors:
+  - family-names: "Jacobs"
+    given-names: "Tim"
+    affiliation: "KTS Global"
+    orcid: "https://orcid.org/0009-0008-7130-1448"
+version: "1.0.0"
+repository-code: "https://github.com/kts-global/lean-proofs-public"
+doi: "10.5281/zenodo.25760658"
+license: "PolyForm-Noncommercial-1.0.0"
+abstract: "37 named Lean 4 theorems on bidirectional geometric extension, integral reach, radial projection, reflection pairing and logarithmic variation."
+keywords: ["Lean 4", "Mathlib", "formalized mathematics", "geometry", "Jacobs Geometry"]
+preferred-citation:
+  type: report
+  title: "Foundations of Jacobs Geometry: Moving Infinity in Both Directions: Distance, Direction and Time"
+  authors:
+    - family-names: "Jacobs"
+      given-names: "Tim"
+      affiliation: "KTS Global"
+      orcid: "https://orcid.org/0009-0008-7130-1448"
+  doi: "10.5281/zenodo.25760643"
+  institution:
+    name: "KTS Global"
