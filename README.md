@@ -11,17 +11,7 @@ Research packages published by KTS Global. None is a claimed solution of a Clay 
 
 Each release is a separate, citable artifact. Cite the release tag you used. Do not use the S437 DOI for R2/R3, or the R2/R3 DOI for S437.
 
-## Foundations of Jacobs Geometry
-
-Moving Infinity in Both Directions: Distance, Direction and Time. *Every Point an Origin.* Tim Jacobs, KTS Global.
-
-A formal mathematical investigation of bidirectional geometric extension, accumulated movement, direction, temporal reach and mathematical observation. The accompanying Lean 4 and Mathlib collection contains 37 named theorems, including supporting lemmas, across five modules, subject to its verification record. The principal result characterises complete two-sided reach through divergence of the common accumulated speed integral. It does not concern the Navier–Stokes releases above and is not part of them.
-
-- [Jacobs Geometry collection](JacobsGeometry/)
-- [Scientific paper (PDF)](JacobsGeometry/docs/Foundations-of-Jacobs-Geometry.pdf) · DOI [10.5281/zenodo.25760643](https://doi.org/10.5281/zenodo.25760643)
-- [Lean 4 proof sources](JacobsGeometry/JacobsGeometry/) · DOI [10.5281/zenodo.25760658](https://doi.org/10.5281/zenodo.25760658)
-- [Evidence and Proof Guide](JacobsGeometry/docs/Evidence-and-Proof-Guide.md)
-- [Verification records](JacobsGeometry/verification/)
+Foundations of Jacobs Geometry is in its own repository: [kts-global/lean-proofs-jacobs-geometry](https://github.com/kts-global/lean-proofs-jacobs-geometry).
 
 ## Inherited mathematics
 
@@ -52,5 +42,5 @@ Folder: `R2_FINAL_S524_COMMUNITY_V1/`. Contribution: Tim Jacobs, KTS Global (ORC
 
 ## Licence
 
-Upstream material remains under its Apache-2.0 licence. Files added by KTS Global are published under the Apache-2.0 `LICENSE` at the root of this repository, except the `JacobsGeometry/` directory, which has its own noncommercial licences (see [`JacobsGeometry/LICENSING.md`](JacobsGeometry/LICENSING.md)). The CHAOS implementation is not distributed or licensed by these packages.
+Upstream material remains under its Apache-2.0 licence. Files added by KTS Global are published under the Apache-2.0 `LICENSE` at the root of this repository. The CHAOS implementation is not distributed or licensed by these packages.
 
