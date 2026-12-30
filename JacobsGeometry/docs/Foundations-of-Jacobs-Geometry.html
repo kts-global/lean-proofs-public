@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Tim Jacobs" />
+  <title>Foundations of Jacobs Geometry</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  @page{size:A4;margin:18mm 17mm}
+  body{font-family:"DejaVu Serif",Georgia,serif;font-size:10pt;line-height:1.45;color:#111;background:#fff;max-width:46em;margin:auto;padding:0 12px}
+  h1{font-size:19pt;line-height:1.2}h2{font-size:14pt;margin-top:1.4em;border-bottom:1px solid #bbb}h3{font-size:11.5pt}h1,h2,h3{break-after:avoid}
+  table{border-collapse:collapse;width:100%;font-size:8.5pt;margin:.8em 0}td,th{border:1px solid #bbb;padding:3px 5px;vertical-align:top;overflow-wrap:anywhere}tr{break-inside:avoid}
+  pre{font-size:8pt;background:#f5f5f5;padding:8px;break-inside:avoid;white-space:pre;overflow-x:auto}code{font-size:.9em;overflow-wrap:anywhere}
+  blockquote{border-left:3px solid #888;margin-left:0;padding-left:12px;break-inside:avoid}
+  math{font-family:"DejaVu Math TeX Gyre",math}math[display=block]{margin:.6em 0}a{color:#12457a}
+  #title-block-header{display:none}
+  </style>
+</head>
+<body>
+<h1 id="foundations-of-jacobs-geometry">Foundations of Jacobs
+Geometry</h1>
+<h2
+id="moving-infinity-in-both-directions-distance-direction-and-time">Moving
+Infinity in Both Directions: Distance, Direction and Time</h2>
+<p><strong>Every Point an Origin</strong><br />
+Tim Jacobs | KTS Global | Geometry Intelligence Research Programme<br />
+Dubai, United Arab Emirates | JG-001 to JG-004 | Consolidated paper |
+Version 1.0.0 (2026) | DOI <a
+href="https://doi.org/10.5281/zenodo.25760643">10.5281/zenodo.25760643</a></p>
+<blockquote>
+<p><strong>Tim Jacobs · Principle of Infinite Outward Extension
+(proposed formulation)</strong></p>
+<p>From any point in an unbounded Euclidean geometry, an outward
+straight-line extension possesses the same unlimited intrinsic length in
+every direction and every spatial dimension. Direction determines
+orientation; dimension determines the available directions; speed
+determines the realised extension through time. Opposing extensions can
+possess identical lengths whilst retaining opposite orientations, zero
+resultant displacement and nonzero accumulated movement.</p>
+</blockquote>
+<p><strong>Precise scope.</strong> Take any point of a full Euclidean
+space of positive dimension and choose a unit direction and its
+opposite. Both rays must be available without restriction. Equal
+opposing advances cancel in signed displacement at every finite instant,
+while their lengths and their separation add. The combined movement is
+positive as soon as the common advance is positive.</p>
+<h2 id="abstract">Abstract</h2>
+<p>Two observers leave a point in opposite directions at one unit of
+speed. An hour later their displacements sum to zero, yet their
+separation and the total distance travelled are both two units. A record
+that stores only the resultant cannot distinguish this event from two
+observers who never moved. This is the starting problem of Jacobs
+Geometry: <strong>what information about a movement survives the way we
+measure it?</strong></p>
+<p>We establish a dimension-independent distance law for both
+orientations, derive its exact time-dependent form, and prove a
+converse: the two moving endpoints together visit every signed
+coordinate precisely when the cumulative outward speed integral
+diverges. We distinguish visiting every finite position from arriving at
+infinity. Three positive speed laws show that the same unbounded
+geometry supports linear travel, logarithmic travel and travel bounded
+by one. A fourth law realises every finite distance before a finite
+deadline.</p>
+<p>For paths that turn, speed still measures length but radial progress
+depends on direction. For different origins, overlapping histories and
+simultaneous encounters answer different questions. Applied to the
+Riemann critical line, bidirectional observation pairs actual zeta zeros
+but cannot detect an off-line point. Applied to a positive growth
+observable, the same distinction separates logarithmic displacement from
+cumulative variation and from the dynamics of the underlying field.</p>
+<p>The propositions below use conventional mathematics. This edition
+supplies new Lean 4 proofs of specified results, not an original
+historical proof archive. The research programme, its interpretations
+and its open questions are distinguished from the mathematical claims.
+No priority, universal physical law or solution of a Millennium problem
+is claimed.</p>
+<p><strong>Keywords:</strong> line isometry; bidirectional extension;
+integral divergence; finite-time reach; radial projection; change of
+origin; reflection symmetry; Riemann zeta function; logarithmic
+variation; Lean 4; Mathlib.</p>
+<h2 id="how-to-read-the-argument">How to read the argument</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Study</th>
+<th>Question</th>
+<th>Decisive comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JG-001 · Foundations of Jacobs Geometry</td>
+<td>What does the geometry make possible?</td>
+<td>Both oriented rays preserve distance exactly.</td>
+</tr>
+<tr>
+<td>JG-002 · Moving Infinity</td>
+<td>What does the clock actually reach?</td>
+<td>A supremum need not be visited. The critical line is not the
+strip.</td>
+</tr>
+<tr>
+<td>JG-003 · Distance, direction and time</td>
+<td>How much movement becomes progress?</td>
+<td>Equal travel budgets can give different final radii.</td>
+</tr>
+<tr>
+<td>JG-004 · Every point an origin</td>
+<td>What changes when zero moves?</td>
+<td>Coordinates change; incidence and distance do not. Symmetry needs
+its own proof.</td>
+</tr>
+</tbody>
+</table>
+<p>The four studies share a single argument here. Results marked
+<strong>Lean</strong> have named declarations in the companion;
+<strong>derivation</strong> denotes mathematical reasoning printed here
+but not fully formalised there.</p>
+<h2 id="the-object-that-moves">The object that moves</h2>
+<p>Think first of an advancing pair of ends, not of a remote point
+called infinity. Fix the origin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and a unit direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+At time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+the positive end is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">P+L(t)u</annotation></semantics></math>
+and the negative end is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">P-L(t)u</annotation></semantics></math>.
+The past positions, the current endpoints and the available line are
+three different geometric objects.</p>
+<pre><code>Available line      ←──────────────────── P ────────────────────→
+At time t                    X₋(t) ├───────┼───────┤ X₊(t)
+Signed coordinate                 −L(t)   0      +L(t)
+At a later time        X₋(s) ├─────────────┼─────────────┤ X₊(s)</code></pre>
+<p>Figure 1. Both ends move outwards as the same nonnegative clock
+advances. The diagram assumes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(s)&gt;L(t)</annotation></semantics></math>;
+the full line was available at both times. The arrows denote continuing
+extension, not extra real points.</p>
+<p>This interpretation of Moving Infinity has an exact quantifier. For
+each finite target there is a time when it is reached. There is no
+assertion that one finite time reaches every target. In symbols,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>R</mi><mspace width="0.222em"></mspace><mo>∃</mo><msub><mi>t</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\forall R\ \exists t_R</annotation></semantics></math>
+does not mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>t</mi><mspace width="0.222em"></mspace><mo>∀</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\exists t\ \forall R</annotation></semantics></math>.
+Even for a finite deadline, times may approach that deadline without
+there being a last position.</p>
+<h2 id="infinite-outward-extension">Infinite outward extension</h2>
+<h3 id="the-intrinsic-line-does-not-grow-with-its-ambient-dimension">The
+intrinsic line does not grow with its ambient dimension</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+be a real normed space with a unit element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|u\|=1</annotation></semantics></math>.
+Euclidean space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math>,
+is the intended example. Define a signed parametrisation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>P</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>:</mo><mi>ℝ</mi><mo>→</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">F_{P,u}:\mathbb R\to E</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>P</mi><mo>,</mo><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo>+</mo><mi>s</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">F_{P,u}(s)=P+su</annotation></semantics></math>.</p>
+<p><strong>Theorem A · Line isometry (Lean: line_metric, opposite_radii,
+both_beyond).</strong> For any real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s,t</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>P</mi><mo>,</mo><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>F</mi><mrow><mi>P</mi><mo>,</mo><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d(F_{P,u}(s),F_{P,u}(t))=\|(s-t)u\|=|s-t|.
+</annotation></semantics></math></p>
+<p>Proof. The base point cancels in the difference. Absolute homogeneity
+of the norm then gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">|s-t|\|u\|</annotation></semantics></math>,
+which is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|s-t|</annotation></semantics></math>.
+Restriction to nonnegative inputs gives an isometric copy of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math>;
+replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">-s</annotation></semantics></math>
+gives another one. For any proposed real bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+both points with signed coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pm(|B|+1)</annotation></semantics></math>
+lie farther than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+The same finite witness works on both sides.</p>
+<p>This proof needs neither a special dimension nor completeness of the
+ambient normed space. Its ingredients are the norm laws described in <a
+href="https://e.math.cornell.edu/people/belk/measuretheory/NormInnerProduct.pdf">Norms
+and Inner Products</a>. The unrestricted line is essential: a half-space
+is unbounded but can block a ray pointing out through its boundary. An
+unbounded subset of Euclidean space is not the same thing as the full
+space.</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ambient Euclidean dimension</th>
+<th>Unit direction choices</th>
+<th>Intrinsic geometry of each selected ray</th>
+<th style="text-align: right;">Length realised at common clock value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Two orientations</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unit circle</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unit sphere</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Any integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">S^{n-1}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>There is no dimensional multiplier. To see why normalisation matters,
+compare the diagonal direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,\ldots,1)</annotation></semantics></math>
+with the unit diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">(1,\ldots,1)/\sqrt n</annotation></semantics></math>.
+The former travels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>
+units per unit parameter because its speed is larger. The latter travels
+one. Holding each component fixed is not holding total speed fixed.</p>
+<p>A single ray is one-dimensional. Its family of possible orientations
+and the region swept by many rays may have other dimensions. Adding
+directions changes that family without lengthening the selected ray.</p>
+<h3 id="two-signs-three-measurements">Two signs, three measurements</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b\ge0</annotation></semantics></math>
+be the respective outward distances. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mo>+</mo></msub><mo>=</mo><mi>P</mi><mo>+</mo><mi>a</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">X_+=P+au</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mo>−</mo></msub><mo>=</mo><mi>P</mi><mo>−</mo><mi>b</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">X_-=P-bu</annotation></semantics></math>,
+and take all displacements relative to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<p><strong>Theorem B · Bidirectional identities (Lean: joint_motion,
+equal_motion).</strong> Simultaneously,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mo>+</mo></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mo>−</mo></msub><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mo>+</mo></msub><mo>,</mo><msub><mi>X</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>M</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mo>+</mo></msub><mo>+</mo><msub><mi>X</mi><mo>−</mo></msub><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>P</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><mn>2</mn></mfrac></mstyle><mi>u</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+(X_+-P)+(X_--P)&amp;=(a-b)u,\\
+d(X_+,X_-)&amp;=a+b,\\
+M=\tfrac12(X_++X_-)&amp;=P+\tfrac{a-b}{2}u.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Proof. Addition of displacements subtracts the two scalar magnitudes.
+Subtraction of positions adds them. Apply Theorem A to the latter and
+divide the sum of the positions by two for the midpoint. No limiting
+operation is involved.</p>
+<p>With equal constant outward speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v\ge0</annotation></semantics></math>
+and elapsed time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>v</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">r=vt</annotation></semantics></math>.
+With equal variable outward speeds, set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r=\int_0^t v(q)\,dq</annotation></semantics></math>.
+The following statements hold at every such time.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th style="text-align: right;">Exact value</th>
+<th>What is preserved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed coordinates</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>r</mi><mo>,</mo><mi>−</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">+r,-r</annotation></semantics></math></td>
+<td>Opposite orientations</td>
+</tr>
+<tr>
+<td>Individual lengths</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">r,r</annotation></semantics></math></td>
+<td>Equality, including at launch</td>
+</tr>
+<tr>
+<td>Difference of lengths</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td>Balance</td>
+</tr>
+<tr>
+<td>Sum of displacements from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td>Cancellation</td>
+</tr>
+<tr>
+<td>Endpoint separation</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math></td>
+<td>Spatial spread</td>
+</tr>
+<tr>
+<td>Combined accumulated travel</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math></td>
+<td>Motion on both rays</td>
+</tr>
+<tr>
+<td>Midpoint displacement</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td>Stationary centre</td>
+</tr>
+</tbody>
+</table>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">v=3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t=4</annotation></semantics></math>,
+each endpoint has travelled 12 units, the separation is 24 and the
+displacement sum is zero. At rest the sum is also zero, but the
+separation is zero. The first measurement cannot decide between those
+histories. No expression of the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∞</mi><mo>−</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\infty-\infty</annotation></semantics></math>
+is needed or defined.</p>
+<p><strong>Inverse reading (derivation).</strong> Given the separation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and signed midpoint offset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+along the oriented line, recover</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>D</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><mi>D</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=D/2+m,\qquad b=D/2-m.
+</annotation></semantics></math></p>
+<p>Such a pair is possible precisely when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D\ge0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>m</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">2|m|\le D</annotation></semantics></math>.
+The solution is unique for labelled sides. With separation alone,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">D=10</annotation></semantics></math>
+admits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,5)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(8,2)</annotation></semantics></math>;
+the respective midpoint offsets are 0 and 3. With the resultant alone
+one loses all equal outward movement. Taking the two measurements
+together removes this ambiguity, but does not reconstruct how speeds
+varied before that instant.</p>
+<p>Here positive and negative designate orientations. Both lengths are
+nonnegative, and both motions can be outward on the same forward clock.
+Reversing the choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+exchanges the labels and changes the sign of the midpoint coordinate,
+not the underlying positions. Neither negative length nor negative
+elapsed time is required.</p>
+<h2 id="moving-infinity-as-a-reach-theorem">Moving Infinity as a reach
+theorem</h2>
+<h3 id="why-a-speed-integral-is-sufficient-on-a-ray">Why a speed
+integral is sufficient on a ray</h3>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v\ge0</annotation></semantics></math>
+is integrable on every compact time interval under discussion. Define
+the outward clock and its two endpoints by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>q</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mo>±</mo></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo>±</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L(t)=\int_0^t v(q)\,dq,\qquad X_\pm(t)=P\pm L(t)u.
+</annotation></semantics></math></p>
+<p><strong>Theorem C · Realised length (Lean: clock_mono,
+polygon_length, integrated_pair).</strong> Each endpoint has travelled
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(t)</annotation></semantics></math>
+from launch, and the separation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2L(t)</annotation></semantics></math>.
+To prove the length claim directly, take any finite partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msub><mi>t</mi><mn>0</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">0=t_0&lt;\cdots&lt;t_k=t</annotation></semantics></math>.
+Nonnegativity makes the clock nondecreasing. In either orientation the
+polygonal length is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mo>±</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>X</mi><mo>±</mo></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo stretchy="false" form="prefix">[</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{j=1}^k d(X_\pm(t_j),X_\pm(t_{j-1}))
+=\sum_{j=1}^k [L(t_j)-L(t_{j-1})]=L(t).
+</annotation></semantics></math></p>
+<p>Every partition gives the same value, hence so does the supremum
+defining path length. The Lean proof checks the finite telescoping sum
+for every monotone sequence of parameters; the passage to its supremum
+is the preceding hand argument. The negative orientation uses the unit
+direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u</annotation></semantics></math>.
+The interval integral also gives continuity, so no intermediate point is
+skipped.</p>
+<p>The direction is fixed in this theorem. If a traveller can turn back,
+the signed integral of velocity gives displacement, whereas the integral
+of speed gives accumulated length. On the line a journey from 0 to 5 and
+back to 2 has length 8, final signed coordinate 2 and furthest excursion
+5. Substituting any of the three for another would change the
+answer.</p>
+<h3 id="exactly-which-positions-have-been-visited">Exactly which
+positions have been visited?</h3>
+<p><strong>Theorem D · Two-sided coverage (Lean: coverage,
+unlimited_iff, integral_reach).</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H(0)=0</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+be continuous and nondecreasing for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>.
+By time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+the signed coordinates visited by the pair are exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-H(T),H(T)]</annotation></semantics></math>.
+In particular,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>∀</mo><mi>y</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.222em"></mspace><mo>∃</mo><mi>t</mi><mo>≥</mo><mn>0</mn><mo>:</mo><mspace width="0.222em"></mspace><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>y</mi><mspace width="0.222em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="0.222em"></mspace><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><munder><mi>lim</mi><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left(\forall y\in\mathbb R\ \exists t\ge0:\ H(t)=y\ \text{or}\ -H(t)=y\right)
+\quad\Longleftrightarrow\quad
+\lim_{t\to\infty}H(t)=+\infty .
+</annotation></semantics></math></p>
+<p>Proof. A visited coordinate has magnitude at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(T)</annotation></semantics></math>
+by monotonicity. Conversely the intermediate value theorem gives a time
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">H(t)=|y|</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|y|\le H(T)</annotation></semantics></math>.
+Choose the sign of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+If every magnitude is reached, monotonicity keeps the clock above each
+bound thereafter. Conversely divergence supplies a sufficiently late
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+for each chosen magnitude.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">H=L</annotation></semantics></math>,
+the right side is exactly the improper-integral statement</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>q</mi><mo>=</mo><mi>+</mi><mi>∞</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\int_0^\infty v(q)\,dq=+\infty.}
+</annotation></semantics></math></p>
+<p>The Lean statement uses divergence of the finite integrals to
+positive infinity. It does not write an infinite value as an ordinary
+real integral. For a finite supremum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">|y|&lt;S</annotation></semantics></math>
+is reached and no
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">|y|&gt;S</annotation></semantics></math>
+is reached. Both boundary positions are reached if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+attains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S=0</annotation></semantics></math>
+these positions coincide.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Clock</th>
+<th style="text-align: right;">Supremum</th>
+<th>Visited signed coordinates</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></td>
+<td style="text-align: right;">Unbounded</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></td>
+<td>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">t=\lvert y\rvert</annotation></semantics></math>.</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t/(1+t)</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,1)</annotation></semantics></math></td>
+<td>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&lt;1</annotation></semantics></math>,
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>r</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t=r/(1-r)</annotation></semantics></math>.</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(t,1)</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math></td>
+<td>The boundary is reached at time 1.</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>t</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor t\rfloor</annotation></semantics></math></td>
+<td style="text-align: right;">Unbounded</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℤ</mi><annotation encoding="application/x-tex">\mathbb Z</annotation></semantics></math></td>
+<td>The clock jumps. Continuity is missing.</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is a counterexample to replacing coverage by an
+unbounded sequence of observations. A continuous scan and a sampled
+record of that scan do not have identical coverage.</p>
+<h3 id="three-positive-speeds-one-geometry">Three positive speeds, one
+geometry</h3>
+<p>The following examples use dimensionless time and distance units. At
+any indicated radius the negative observer is at its negative and the
+positive observer at its positive. The same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">P,u</annotation></semantics></math>
+are used throughout.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 25%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outward speed</th>
+<th>Each length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(t)</annotation></semantics></math></th>
+<th style="text-align: right;">At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math></th>
+<th>Limiting reach</th>
+<th>Time to magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r\ge0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td>Unlimited</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1+t)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+t)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">\log4</annotation></semantics></math></td>
+<td>Unlimited</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>r</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^r-1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/(1+t)^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t/(1+t)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math></td>
+<td>1, never attained</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r/(1-r)</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&lt;1</annotation></semantics></math>;
+otherwise never</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proof (Lean: constant_travel, harmonic_travel,
+harmonic_limit, squared_travel, squared_misses, squared_limit).</strong>
+Each length vanishes at zero. Differentiation gives the displayed speed;
+the fundamental theorem of calculus gives the integral. The logarithm
+diverges, whereas
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t/(1+t)=1-1/(1+t)</annotation></semantics></math>
+stays strictly below one and tends to one. The inverse times follow by
+solving the three equations for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p>The second and third speeds both tend to zero. Their ratio is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1+t</annotation></semantics></math>,
+and their tails have different integrability. It is the accumulated
+speed history, not positivity at each instant, the final speed or the
+availability of space, that decides unlimited travel. With independent
+clocks on the two sides, a linear positive clock and a
+squared-reciprocal negative clock eventually cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,\infty)</annotation></semantics></math>.
+Their separation diverges even though one side remains within a unit of
+the origin.</p>
+<h3 id="when-the-sides-have-different-clocks">When the sides have
+different clocks</h3>
+<p>The following converse is a derivation for two continuous
+nondecreasing clocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(t),b(t)</annotation></semantics></math>
+starting at zero. In signed coordinates the visited region by time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-b(t),a(t)]</annotation></semantics></math>.
+Consequently the pair covers the whole line over its lifetime if and
+only if <strong>both</strong> clocks are unbounded. It separates beyond
+every finite distance if and only if <strong>at least one</strong> clock
+is unbounded. The first assertion follows by testing each half-line
+separately. For the second, bounded clocks have a bounded sum and a
+single unbounded nonnegative summand forces an unbounded sum.</p>
+<p>For outward speeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>+</mo></msub><mo>,</mo><msub><mi>v</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">v_+,v_-</annotation></semantics></math>
+integrable on every compact interval, the midpoint offset is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mo>+</mo></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>v</mi><mo>−</mo></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m(t)=\frac12\int_0^t (v_+(q)-v_-(q))\,dq.
+</annotation></semantics></math></p>
+<p>Thus the midpoint remains fixed at the launch point at every time if
+and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>+</mo></msub><mo>=</mo><msub><mi>v</mi><mo>−</mo></msub></mrow><annotation encoding="application/x-tex">v_+=v_-</annotation></semantics></math>
+almost everywhere. In one direction equality of the integrals is
+immediate. In the other, the derivative of the identically zero
+absolutely continuous offset is zero almost everywhere, giving equality
+of speeds there. For continuous speeds the equality is pointwise.
+Equality at one observation time is weaker: over two hours let one speed
+be 2 then 1 and the other 1 then 2, switching at the hour. They finish
+balanced at distance 3 each but their midpoint was half a unit off
+centre at the switch.</p>
+<p>If both travellers reverse together after reaching distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R&gt;0</annotation></semantics></math>
+and retrace their paths, cancellation and a fixed midpoint persist. At
+distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+on the way back, the separation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>,
+but the travel already accumulated is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>R</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(2R-r)</annotation></semantics></math>.
+At the reunion the separation is zero, total travel is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">4R</annotation></semantics></math>,
+and the two labelled histories are still distinct. This is why
+outward-only motion matters when identifying separation with accumulated
+movement.</p>
+<h3
+id="can-every-finite-distance-be-crossed-before-a-finite-deadline">Can
+every finite distance be crossed before a finite deadline?</h3>
+<p><strong>Theorem E · Finite horizon (Lean: speed_cap, finite_horizon,
+every_distance_before).</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">0\le t&lt;T</annotation></semantics></math>.
+The mathematical speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v(t)=1/(T-t)</annotation></semantics></math>
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mfrac><mi>T</mi><mrow><mi>T</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>t</mi><mi>r</mi></msub><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">
+L(t)=\log\frac{T}{T-t},\qquad
+t_r=T(1-e^{-r})&lt;T,\qquad L(t_r)=r
+</annotation></semantics></math></p>
+<p>for every finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r\ge0</annotation></semantics></math>.
+Integrating the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\log(T-t)</annotation></semantics></math>
+proves the formula. Substitution gives the time, and positivity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi></mrow></msup><annotation encoding="application/x-tex">e^{-r}</annotation></semantics></math>
+gives the strict deadline. The same time serves both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">+r</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">-r</annotation></semantics></math>.</p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>,
+the endpoints reach coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>±</mo><mn>2</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>±</mo><mn>3</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm\log2,\ \pm2\log2,\ \pm3\log2</annotation></semantics></math>
+at times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/2,3/4,7/8</annotation></semantics></math>.
+Successive equal steps take half as long. The pair remains balanced at
+every one of these times. Neither endpoint has a finite Euclidean
+position at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
+<p>Unbounded speed is necessary here if motion would otherwise have a
+uniform finite speed cap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>:
+such a cap forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>M</mi><mi>t</mi><mo>≤</mo><mi>M</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">L(t)\le Mt\le MT</annotation></semantics></math>.
+It is not sufficient. The speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(T-t)^{-1/2}</annotation></semantics></math>
+is unbounded and its integral is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msqrt><mi>T</mi></msqrt><mo>−</mo><msqrt><mrow><mi>T</mi><mo>−</mo><mi>t</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(\sqrt T-\sqrt{T-t})</annotation></semantics></math>,
+bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mi>T</mi></msqrt></mrow><annotation encoding="application/x-tex">2\sqrt T</annotation></semantics></math>.
+More generally, direct integration of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(T-t)^{-p}</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[T^{1-p}-(T-t)^{1-p}]/(1-p)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\ne1</annotation></semantics></math>.
+The threshold for divergence is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\ge1</annotation></semantics></math>.
+The general power classification is a hand derivation, not an assertion
+about physically attainable speeds.</p>
+<h2 id="distance-direction-and-time">Distance, direction and time</h2>
+<h3 id="what-survives-a-turn">What survives a turn</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+be a continuously differentiable path in Euclidean space,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+a fixed reference point, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>X</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">V=X&#39;</annotation></semantics></math>.
+Denote the speed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>V</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">s=\|V\|</annotation></semantics></math>,
+the radius by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>X</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">r=\|X-P\|</annotation></semantics></math>
+and the path length on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\ell_{ab}=\int_a^b s(t)\,dt</annotation></semantics></math>.
+The launch point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(a)</annotation></semantics></math>
+need not equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+For the more general distinction between variation and metric speed, see
+<a href="https://arxiv.org/html/2507.23584">Boldt, Stollmann and Wirth,
+The speed measure and absolute continuity for curves in metric
+spaces</a>.</p>
+<p><strong>Theorem F · Radial projection and its global bound (Lean:
+radial_derivative, change_of_radius, turn_bound).</strong> At any time
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">X(t)\ne P</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>P</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="postfix">∥</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r&#39;(t)=\frac{\langle X(t)-P,V(t)\rangle}{\|X(t)-P\|}.
+</annotation></semantics></math></p>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s(t)&gt;0</annotation></semantics></math>,
+this is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(t)\cos\theta(t)</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+is the angle between the outward radius and the velocity. Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mo>−</mo><mi>P</mi><mo>,</mo><mi>X</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">r^2=\langle X-P,X-P\rangle</annotation></semantics></math>
+and divide by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math>.
+The inner-product formula, rather than a separately defined angle, is
+the formal result. At zero velocity away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+it gives zero without assigning an angle. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+a two-sided derivative of radius can fail:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">X(t)=t</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|t|</annotation></semantics></math>.</p>
+<p>For every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>,
+including passages through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">∥</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">∥</mo></mrow><mo>≤</mo><msub><mi>ℓ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|r(b)-r(a)|\le\|X(b)-X(a)\|
+=\left\|\int_a^b V(t)\,dt\right\|\le\ell_{ab}.
+</annotation></semantics></math></p>
+<p>The first inequality is the reverse triangle inequality. The second
+bounds the norm of an integral by the integral of the norm. The signed
+radial change can be negative while accumulated length never decreases.
+If the path is piecewise smooth, apply the bound on each piece and
+add.</p>
+<p><strong>Two-way time bound (derivation).</strong> A speed cap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M&gt;0</annotation></semantics></math>
+implies that changing radius by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+in either direction needs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">|d|/M</annotation></semantics></math>
+units of time. Conversely a fixed radial direction at speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+attains the bound for a feasible target radius. A lower bound on speed
+alone gives no arrival guarantee. A lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>′</mo></msup><mo>≥</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&#39;\ge c&gt;0</annotation></semantics></math>
+throughout the relevant outward interval does: a target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+units further out is reached within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">d/c</annotation></semantics></math>,
+provided the motion exists that long.</p>
+<h3 id="three-travellers-one-clock">Three travellers, one clock</h3>
+<p>Start at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>
+with reference centre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>.
+In polar coordinates put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi>sin</mi><mo>&#8289;</mo></mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(t)=(r(t)\cos\phi(t),r(t)\sin\phi(t))</annotation></semantics></math>.
+Differentiation and cancellation of the mixed terms give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><msup><mi>ϕ</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s^2=(r&#39;)^2+(r\phi&#39;)^2</annotation></semantics></math>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Journey</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(t)</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(t)</annotation></semantics></math></th>
+<th style="text-align: right;">Speed</th>
+<th style="text-align: right;">Length by time 4</th>
+<th style="text-align: right;">Radius at 4</th>
+<th>First time at radius 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight out</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1+t</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>Expanding spiral</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1+t/2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sqrt3\log(1+t/2)</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>For the spiral,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r&#39;=1/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msup><mi>ϕ</mi><mo>′</mo></msup><mo>=</mo><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r\phi&#39;=\sqrt3/2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s^2=1/4+3/4=1</annotation></semantics></math>.
+The circle’s radius is constant even though it travels indefinitely. Its
+distance from its launch point is instead
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mrow><mi>sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2|\sin(t/2)|</annotation></semantics></math>.
+The three final radii are distances from the reference centre, not all
+distances from launch.</p>
+<p>There is an even stricter counterexample. Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>t</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(t)=1+t/(1+t)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>r</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mi>/</mi><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\phi(t)=\int_0^t \sqrt{1-r&#39;(q)^2}/r(q)\,dq</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msup><mi>r</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;r&#39;(t)\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math>.
+The traveller moves forever, always gains radius, and never reaches
+radius 2. This is not a consequence of slowing down. It is a consequence
+of how the speed is divided between radial and tangential motion.</p>
+<h3 id="an-exact-account-of-what-direction-costs">An exact account of
+what direction costs</h3>
+<p>On an interval away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e(t)=(X(t)-P)/r(t)</annotation></semantics></math>,
+and where the speed is positive let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(t)=V(t)/s(t)</annotation></semantics></math>.
+The following identity is a hand derivation that combines Theorem F with
+the unit-vector norm law:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>ℓ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\ell_{ab}-[r(b)-r(a)]
+=\int_a^b s(t)(1-\cos\theta(t))\,dt
+=\tfrac12\int_a^b s(t)\|w(t)-e(t)\|^2\,dt.}
+</annotation></semantics></math></p>
+<p>At rest take the weighted integrands to be zero. Expand the square
+and use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>e</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|w\|=\|e\|=1</annotation></semantics></math>.
+On integration the inner product term is precisely radial advancement.
+For the inward target, replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">-e</annotation></semantics></math>
+and subtract inward advancement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(a)-r(b)</annotation></semantics></math>
+instead. In either orientation the difference is nonnegative, and
+vanishes exactly when motion is aligned with the chosen radial direction
+almost everywhere that speed is positive.</p>
+<p>For the three journeys the outward differences at time 4 are 0, 4 and
+2. These quantities describe shortfall relative to an outward objective,
+not dissipation of energy. A perfect circle is entirely successful if
+the objective is to maintain radius. The measurement is meaningful only
+once the objective has been specified.</p>
+<p>A useful inverse estimate follows. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\ell_{ab}-[r(b)-r(a)]\le\varepsilon</annotation></semantics></math>,
+then the length spent at angles at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0&lt;\alpha\le\pi</annotation></semantics></math>,
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\varepsilon/(1-\cos\alpha)</annotation></semantics></math>.
+On that portion of the journey the integrand is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(1-\cos\alpha)</annotation></semantics></math>.
+In particular, a path of length 100 gaining 99 units of radius can spend
+at most two length units at angles of 60 degrees or more. This does not
+tell us when the deviation happened.</p>
+<h2 id="every-point-an-origin">Every point an origin</h2>
+<h3 id="coordinates-launch-records-and-centres">Coordinates, launch
+records and centres</h3>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>a</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Q=P+au</annotation></semantics></math>
+on the line. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>x</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">X=P+xu</annotation></semantics></math>,
+Theorem G gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X=Q+(x-a)u,\qquad |(x-a)-(y-a)|=|x-y|.
+</annotation></semantics></math></p>
+<p><strong>Theorem G · Change of origin (Lean: rebase,
+line_metric).</strong> Substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>a</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Q=P+au</annotation></semantics></math>
+and collect coefficients. Translation changes the numerical coordinate
+but not the point or its distance to any other fixed point. Theorem A
+applies again at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+on both sides. The finite journey from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+used no part of a finite stock of available line.</p>
+<p>A coordinate origin is a convention. A launch point belongs to a
+history. A symmetry centre is a property of a specified object. As a
+simple example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x)=x^2</annotation></semantics></math>
+can be described using zero at 3; it becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(3+y)=(3+y)^2</annotation></semantics></math>,
+unequal at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math>.
+Changing the coordinates did not create symmetry about 3.</p>
+<p><strong>Theorem H · Two centres force a period (Lean:
+two_centres).</strong> Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">R_a(x)=2a-x</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>a</mi></msub><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(R_a x)=f(x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>b</mi></msub><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(R_b x)=f(x)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_b(R_a(x))=x+2(b-a),\qquad f(x+2(b-a))=f(x).
+</annotation></semantics></math></p>
+<p>Composition proves the result. Distinct centres yield a nonzero
+period. If every point were a symmetry centre, every real translation
+would be a period and the function would be constant. This separates the
+freedom to start anywhere from a substantially stronger invariance
+claim.</p>
+<h3 id="two-origins-four-ends-and-the-first-meeting">Two origins, four
+ends and the first meeting</h3>
+<p>Let the origins have signed coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\le B</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>B</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">d=B-A</annotation></semantics></math>.
+Let continuous nondecreasing bidirectional clocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+start at zero. By time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+the visited sets are the closed intervals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>A</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>A</mi><mo>−</mo><mi>a</mi><mo>,</mo><mi>A</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">I_A=[A-a,A+a]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>B</mi><mo>−</mo><mi>b</mi><mo>,</mo><mi>B</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">I_B=[B-b,B+b]</annotation></semantics></math>,
+with clocks evaluated at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p><strong>Theorem I · Overlap and encounter (Lean: overlap,
+facing_meet).</strong> The visited intervals intersect exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>≥</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a+b\ge d</annotation></semantics></math>.
+Indeed, their facing ends satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>a</mi><mo>≥</mo><mi>B</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">A+a\ge B-b</annotation></semantics></math>,
+and the other endpoint inequality follows from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\le B</annotation></semantics></math>
+and nonnegative radii. Equality means the facing travellers meet now;
+strict inequality means they have passed one another, assuming they
+continued on their respective rays.</p>
+<p>For constant nonnegative speeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,w</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>w</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v+w&gt;0</annotation></semantics></math>,
+the first meeting time is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d/(v+w)</annotation></semantics></math>.
+The facing separation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|d-(v+w)t|</annotation></semantics></math>;
+the separation of the two outer ends is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">d+(v+w)t</annotation></semantics></math>.
+Both statements follow by subtracting the appropriate coordinates. If
+both speeds vanish, distinct origins never meet and coincident origins
+already agree.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>B</mi><mo>=</mo><mn>10</mn><mo>,</mo><mi>v</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>w</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">A=0,B=10,v=2,w=3</annotation></semantics></math>,
+the facing ends meet at time 2 at coordinate 4. By time 3 the visited
+intervals overlap on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,6]</annotation></semantics></math>,
+while the facing ends are at 6 and 1. The point 3 was reached from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>
+and from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">7/3</annotation></semantics></math>.
+Position alone does not encode either arrival time or which traveller
+arrived.</p>
+<p>A minimal mathematical record is the labelled event
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">origin</mtext><mo>,</mo><mtext mathvariant="normal">orientation</mtext><mo>,</mo><mtext mathvariant="normal">time</mtext><mo>,</mo><mtext mathvariant="normal">position</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\text{origin},\text{orientation},\text{time},\text{position})</annotation></semantics></math>.
+Projecting such events to position is generally many-to-one. This is the
+precise sense in which coincidence need not erase identity. There is no
+need for different universes, and there is no deduction here about the
+physical identity of particles.</p>
+<h2
+id="mirror-riemann-what-a-two-sided-observation-can-establish">Mirror
+Riemann: what a two-sided observation can establish</h2>
+<h3 id="fixed-zeros-and-a-moving-observation">Fixed zeros and a moving
+observation</h3>
+<p>Identify the complex plane with the Euclidean plane and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>i</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">C(h)=1/2+ih</annotation></semantics></math>.
+The pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(H(t)),C(-H(t))</annotation></semantics></math>
+starts at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H(0)=0</annotation></semantics></math>.
+For a common clock its midpoint is fixed and its separation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2H(t)</annotation></semantics></math>.
+With separate clocks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>,
+the separation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math>
+and the midpoint height is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(a-b)/2</annotation></semantics></math>.
+A zero is a fixed point of the zero set. What moves here is the
+observation, not the zero.</p>
+<p><strong>Theorem J · Pairing on the critical line (Lean:
+scan_reflection, positive_half_zero, strip_pair, paired_zeros).</strong>
+For every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">¯</mo></mover><mo>=</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mo>⇔</mo><mspace width="0.222em"></mspace><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1-C(h)=\overline{C(h)}=C(-h),\qquad
+\zeta(C(h))=0\ \Longleftrightarrow\ \zeta(C(-h))=0 .
+</annotation></semantics></math></p>
+<p>This is not just a formal consequence of two drawn rays. In the open
+strip
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ℜ</mi><mi>s</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\Re s&lt;1</annotation></semantics></math>,
+the gamma factors at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1-s</annotation></semantics></math>
+are nonzero. The completed zeta function satisfies the reflection
+equation, so the vanishing statements for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\zeta(s)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\zeta(1-s)</annotation></semantics></math>
+are equivalent. On the critical line the reflected point is exactly the
+conjugate point. The formal proof uses Mathlib’s actual Riemann zeta and
+completed zeta, not an assumed zero-set predicate. See <a
+href="https://dlmf.nist.gov/25.4">NIST DLMF §25.4</a> for reflection
+formulas and <a href="https://dlmf.nist.gov/25.10">§25.10</a> for the
+geometry of the zeros.</p>
+<p>With a continuous unbounded outward clock, Theorem D visits every
+finite critical-line height. Thus every zero already on the line is
+encountered in this idealised sense. Coverage by a continuous
+mathematical path is not an algorithm that evaluates the function at
+uncountably many points, nor a certification that a numerical sampler
+isolated all zeros between samples.</p>
+<h3 id="the-missing-transverse-coordinate">The missing transverse
+coordinate</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">z=\sigma+i\gamma</annotation></semantics></math>
+the distance identity is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><mo>−</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mo>−</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|z-C(h)\|^2=(\sigma-1/2)^2+(\gamma-h)^2.
+</annotation></semantics></math></p>
+<p><strong>Theorem K · Exact blind distance (Lean: transverse_distance,
+distance_minimum).</strong> Its minimum over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(\sigma-1/2)^2</annotation></semantics></math>,
+attained only at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">h=\gamma</annotation></semantics></math>.
+The point is on the scan if and only if the transverse term vanishes.
+Increasing the height range cannot shrink a nonzero transverse distance
+to zero.</p>
+<pre><code>                         imaginary height
+                                ↑
+        σ + iγ     ●────────────┼────────────●    1−σ + iγ
+                                │
+             0 ─────────────────½───────────────── 1  → real part
+                                │
+        σ − iγ     ●────────────┼────────────●    1−σ − iγ
+                                ↓</code></pre>
+<p>Figure 2. The dots are a hypothetical symmetry orbit with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>≠</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma\ne1/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&gt;0</annotation></semantics></math>,
+not reported zeta zeros. The scanning pair travels along the centre
+line. The horizontal segments show the independent coordinate that
+vertical motion cannot test.</p>
+<p><strong>Symmetry counterexample (Lean: symmetric_off_line).</strong>
+The polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(z)=(z-1/4)(z-3/4)</annotation></semantics></math>
+obeys
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(1-z)=F(z)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>z</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">¯</mo></mover></mrow><annotation encoding="application/x-tex">F(\bar z)=\overline{F(z)}</annotation></semantics></math>.
+It vanishes inside the strip at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4,3/4</annotation></semantics></math>,
+yet never on the critical line because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>16</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F(C(h))=-1/16-h^2</annotation></semantics></math>.
+If nonreal examples are desired, take the product of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(z-1/4)^2+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(z-3/4)^2+1</annotation></semantics></math>;
+the four roots are the corresponding real parts with heights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>.
+The second example is by hand. Neither polynomial is a counterexample to
+RH. They disprove an inference from these symmetries alone.</p>
+<p>An exact reformulation of the outstanding assertion is that every
+nontrivial zeta zero has zero minimum distance to the line. Theorem K
+identifies that residual; it does not make it vanish. Platt and Trudgian
+report a rigorous finite verification for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>γ</mi><mo>≤</mo><mn>3</mn><mo>⋅</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">0&lt;\gamma\le3\cdot10^{12}</annotation></semantics></math>
+in <a href="https://arxiv.org/html/2004.09765">The Riemann hypothesis is
+true up to three trillion</a>. This is independent, finite-height
+evidence about zeta, not a computation repeated here, not evidence of
+novelty and not a proof at unrestricted heights.</p>
+<h2 id="logarithmic-movement-and-the-field-question">Logarithmic
+movement and the field question</h2>
+<h3 id="growth-and-decay-in-the-same-coordinate">Growth and decay in the
+same coordinate</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G(t)&gt;0</annotation></semantics></math>
+be a differentiable observable on the interval in question and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_0&gt;0</annotation></semantics></math>
+be a fixed reference in the same units. Introduce the dimensionless
+signed coordinate</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mfrac><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>G</mi><mn>0</mn></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>Y</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>G</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y(t)=\log\frac{G(t)}{G_0},\qquad
+Y&#39;(t)=\frac{G&#39;(t)}{G(t)}.
+</annotation></semantics></math></p>
+<p><strong>Theorem L · Scaling and variation (Lean: log_rate,
+log_scaling, log_expenditure).</strong> Multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+shifts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">n\log2</annotation></semantics></math>;
+division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+shifts it by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>n</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">-n\log2</annotation></semantics></math>.
+For an integrable relative derivative under the conditions of the
+fundamental theorem of calculus,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mrow><msup><mi>G</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|Y(b)-Y(a)|\le \int_a^b \left|\frac{G&#39;(t)}{G(t)}\right|\,dt.
+</annotation></semantics></math></p>
+<p>The derivative is signed. Its absolute value is speed in the
+logarithmic coordinate. The chain rule gives the first identity,
+logarithm laws give the shifts, and the triangle inequality for the
+integral gives the bound. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G=0</annotation></semantics></math>
+this coordinate ceases to apply. A lower bound away from zero cannot
+simply be omitted when interpreting a trajectory through zero.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>History from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math></th>
+<th style="text-align: right;">Final displacement in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></th>
+<th style="text-align: right;">Total logarithmic movement on monotone
+legs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Double, then halve</td>
+<td style="text-align: right;">0</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2\log2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Halve, then double</td>
+<td style="text-align: right;">0</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2\log2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Double twice</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2\log2</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2\log2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For two simultaneous reciprocal histories
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mo>±</mo></msub><mo>=</mo><msub><mi>G</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>±</mi><mi>L</mi></mrow></msup></mrow><annotation encoding="application/x-tex">G_\pm=G_0e^{\pm L}</annotation></semantics></math>,
+the log midpoint is zero and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mo>+</mo></msub><msub><mi>G</mi><mo>−</mo></msub><mo>=</mo><msubsup><mi>G</mi><mn>0</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">G_+G_-=G_0^2</annotation></semantics></math>.
+The fixed centre in the original units is their geometric mean, not
+generally their arithmetic mean. This is an example of how the
+measurement convention affects the meaning of balance.</p>
+<h3
+id="equal-steps-do-not-establish-how-much-physical-time-is-spent">Equal
+steps do not establish how much physical time is spent</h3>
+<p>Suppose one positive history reaches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><msub><mi>G</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2^nG_0</annotation></semantics></math>
+at successive times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>n</mi></msub><annotation encoding="application/x-tex">t_n</annotation></semantics></math>.
+Each passage costs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\log2</annotation></semantics></math>
+in absolute logarithmic variation, even if the history turns between
+levels. Adding the inequalities over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+consecutive passages gives at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">N\log2</annotation></semantics></math>.
+If that variation is uniformly bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+then at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>B</mi><mi>/</mi><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor B/\log2\rfloor</annotation></semantics></math>
+such passages fit.</p>
+<p>This is a statement about variation, not elapsed time. Consider the
+scalar history
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>G</mi><mn>0</mn></msub><mi>T</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(t)=G_0T/(T-t)</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,T)</annotation></semantics></math>.
+It has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_n=T(1-2^{-n})</annotation></semantics></math>,
+with step times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msup><mn>2</mn><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">T2^{-(n+1)}</annotation></semantics></math>.
+Its total time is finite and its logarithmic variation is unbounded. By
+contrast
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>G</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>c</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">G(t)=G_0e^{ct}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>,
+spends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\log2/c</annotation></semantics></math>
+units of time on every doubling. The equal steps alone cannot
+distinguish the histories.</p>
+<p>A different expenditure requires a different argument. If some
+nonnegative density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+has an available total budget
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and each disjoint doubling interval requires at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>n</mi></msub><annotation encoding="application/x-tex">c_n</annotation></semantics></math>
+of that budget, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></msub><msub><mi>c</mi><mi>n</mi></msub><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\sum_{n&lt;N}c_n\le B</annotation></semantics></math>.
+A divergent sum of required costs excludes infinitely many such
+intervals. Merely knowing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_n&gt;0</annotation></semantics></math>
+does not: the sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">2^{-n}</annotation></semantics></math>
+is positive and summable. This conditional argument is a hand
+derivation; it does not supply the required estimates for a fluid.</p>
+<h3 id="why-the-underlying-field-matters">Why the underlying field
+matters</h3>
+<p>For incompressible flow the velocity and pressure must jointly
+satisfy the momentum equation and divergence constraint in the required
+domain with the stated data and forcing. The governing problem is
+defined in <a
+href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Fefferman,
+Existence and Smoothness of the Navier–Stokes Equation</a>. A chosen
+scalar gradient observable must be derived from that same evolution. An
+arbitrary positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+with a desired growth rate does not construct a solution.</p>
+<p>There are two logically different directions. To exclude a proposed
+mechanism, derive a restriction from the equation that every admissible
+field obeys and show that the proposed history violates it. To establish
+realisability, exhibit an admissible field throughout the claimed
+interval with the asserted history. Satisfying selected necessary
+conditions is not sufficient for the second direction. For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_1(t)=(1,0)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi>cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mrow><mi>sin</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X_2(t)=(\cos t,\sin t)</annotation></semantics></math>
+have identical radii, but only the first satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mo>′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X&#39;=0</annotation></semantics></math>.
+An observation can conceal exactly the derivative needed by the
+governing equation.</p>
+<p>No ray theorem is transferred to a fluid here, and no regularity
+proof, singular solution or physical speed bound is supplied.</p>
+<h2 id="limits-of-the-euclidean-argument">Limits of the Euclidean
+argument</h2>
+<h3 id="where-the-euclidean-result-stops">Where the Euclidean result
+stops</h3>
+<p>For an arbitrary metric space the exact condition needed by the line
+argument is an isometric embedding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>:</mo><mi>ℝ</mi><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">F:\mathbb R\to X</annotation></semantics></math>.
+Given that condition, the two rays, their distances and the clock
+coverage survive. The midpoint can be named
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(0)</annotation></semantics></math>
+on this line, but vector addition and uniqueness of an ambient midpoint
+need separate structure.</p>
+<p>Geodesic continuation alone is weaker. On a unit circle with
+intrinsic shortest-arc distance, a unit-speed traveller can continue
+forever, return after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>,
+and never be farther than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>
+from launch. Its travelled length is unbounded; its intrinsic distance
+from launch is bounded. Conversely, an open Euclidean ball allows
+straight motion locally but interrupts it at the boundary. These
+examples separate indefinite continuation, distance minimisation and
+available domain.</p>
+<p>Nor does motion in a changing geometry automatically obey the
+fixed-metric derivative formula. For a time-dependent positive-definite
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(t)</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>X</mi><mo>−</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">z=X-P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mi>𝖳</mi></msup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">r^2=z^\mathsf{T}A(t)z</annotation></semantics></math>.
+For a symmetric differentiable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+the product rule gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mi>𝖳</mi></msup><mi>A</mi><msup><mi>z</mi><mo>′</mo></msup></mrow><mi>r</mi></mfrac><mo>+</mo><mfrac><mrow><msup><mi>z</mi><mi>𝖳</mi></msup><msup><mi>A</mi><mo>′</mo></msup><mi>z</mi></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r&#39;=\frac{z^\mathsf{T}A z&#39;}{r}+\frac{z^\mathsf{T}A&#39; z}{2r}.
+</annotation></semantics></math></p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+fixed and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup><mi>I</mi></mrow><annotation encoding="application/x-tex">A(t)=e^{2t}I</annotation></semantics></math>,
+radius grows like
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>t</mi></msup><annotation encoding="application/x-tex">e^t</annotation></semantics></math>
+without coordinate motion. This hand example shows why a distance
+convention must be fixed before saying that speed alone determines
+travel. It is not a spacetime model. Physical spacetime or another
+proposed manifold requires its own definitions of admissible paths,
+clocks, distance and invariants.</p>
+<h2 id="evidence-challenges-and-conclusions">Evidence, challenges and
+conclusions</h2>
+<h3 id="what-would-falsify-an-overstatement">What would falsify an
+overstatement?</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Proposed inference</th>
+<th>Decisive test</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A larger ambient dimension makes the same unit ray longer.</td>
+<td>Compare unit diagonals at the same clock value.</td>
+<td>False. Normalised length stays
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</td>
+</tr>
+<tr>
+<td>Zero resultant means nothing moved.</td>
+<td>Compare the balanced pair with rest.</td>
+<td>False. The separation distinguishes them.</td>
+</tr>
+<tr>
+<td>Positive speed forever reaches every radius.</td>
+<td>Use the squared-reciprocal speed.</td>
+<td>False. Radius 1 is never reached.</td>
+</tr>
+<tr>
+<td>Unlimited length implies unlimited outward radius.</td>
+<td>Follow the circle or bounded increasing spiral.</td>
+<td>False, even with strictly positive radial gain in the latter.</td>
+</tr>
+<tr>
+<td>Every possible origin is a symmetry centre.</td>
+<td>Reflect
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>
+about 3.</td>
+<td>False. Coordinate freedom is weaker.</td>
+</tr>
+<tr>
+<td>Covering the critical line tests the entire strip.</td>
+<td>Hold a nonzero transverse offset fixed at the correct height.</td>
+<td>False. A positive minimum distance remains.</td>
+</tr>
+<tr>
+<td>Equal doubling cost in log distance excludes a finite deadline.</td>
+<td>Use the explicit geometric sequence of crossing times.</td>
+<td>False. A physical-time or finite-budget estimate is still
+needed.</td>
+</tr>
+</tbody>
+</table>
+<p>Each counterexample changes one assumption or one measured quantity.
+None is experimental evidence for a physical mechanism. The evidence
+companion records the precise Lean declarations, remaining hand
+arguments and reproduction procedure.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>A point can be the origin of two indefinitely extensible rays without
+being a privileged centre of the surrounding world. Each ray has the
+same intrinsic geometry regardless of how many independent directions
+the surrounding space admits. At equal outward speeds the endpoints
+separate while the midpoint remains still. Their signed sum is zero at
+every finite instant, not after an operation on infinities.</p>
+<p>The substantive distinction is between <strong>what is available,
+what is traversed, what is reached and what an observation can
+recover</strong>. The speed integral settles reach on a fixed ray.
+Direction settles how much travel becomes radial progress. A change of
+origin alters coordinates without rewriting a history. An observation
+confined to one line cannot certify the absence of objects off it. Those
+are the results supported here. The larger field and spacetime questions
+require additional mathematics of their own.</p>
+<h2 id="formal-verification-method">Formal verification method</h2>
+<p>The accompanying library has five modules and 37 named theorems,
+built with Lean 4.34.1 and Mathlib v4.34.1 with warnings treated as
+errors. Every theorem’s printed type and transitive axiom dependencies
+are recorded. Each report lists only <code>propext</code>,
+<code>Classical.choice</code> and <code>Quot.sound</code>. This is
+machine checking of the stated propositions. It is not peer review, a
+check by an independent kernel, or a claim of novelty. The
+theorem-to-declaration concordance is given in the Evidence and Proof
+Guide.</p>
+<p>To reproduce: run <code>lake update</code>,
+<code>lake exe cache get</code>, then
+<code>lake env bash replay.sh</code>.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The results are elementary or classical and are presented as a
+formalisation and an organised account. Partition suprema, inverse
+reconstruction, separate clocks, reversal, the power threshold, the
+spiral calculations and the angular deficit identity are hand
+derivations. No result here establishes the Riemann hypothesis,
+regularity or breakdown for Navier-Stokes, or any physical law. A search
+for earlier published work and independent mathematical examination are
+still outstanding.</p>
+<h2 id="contributions-and-acknowledgements">Contributions and
+acknowledgements</h2>
+<p>Tim Jacobs set the research direction, stated the bidirectional
+principle and is responsible for the publication. Manuscript drafting
+and Lean 4 proof development were carried out with AI assistance under
+his direction. The proofs build on Lean and Mathlib, the work of their
+contributors.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Norm axioms: D. Belk, <a
+href="https://e.math.cornell.edu/people/belk/measuretheory/NormInnerProduct.pdf">Norms
+and Inner Products</a>.</li>
+<li>NIST Digital Library of Mathematical Functions, <a
+href="https://dlmf.nist.gov/25.4">§25.4</a> and <a
+href="https://dlmf.nist.gov/25.10">§25.10</a>.</li>
+<li>D. Platt and T. Trudgian, <a
+href="https://arxiv.org/html/2004.09765">The Riemann hypothesis is true
+up to 3·10^12</a>.</li>
+<li>Boldt, Stollmann and Wirth, <a
+href="https://arxiv.org/html/2507.23584">The speed measure and absolute
+continuity for curves in metric spaces</a>.</li>
+<li>C. L. Fefferman, <a
+href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Existence
+and Smoothness of the Navier-Stokes Equation</a>.</li>
+<li>The Mathlib Community, <a
+href="https://github.com/leanprover-community/mathlib4/tree/v4.34.1">Mathlib
+v4.34.1</a>.</li>
+</ol>
+<h2 id="how-to-cite">How to cite</h2>
+<p>Jacobs, Tim. Foundations of Jacobs Geometry: Moving Infinity in Both
+Directions: Distance, Direction and Time. KTS Global. Version 1.0.0,
+2026. https://doi.org/10.5281/zenodo.25760643. Proof library:
+https://doi.org/10.5281/zenodo.25760658.</p>
+<p>© 2026 Tim Jacobs / KTS Global. Licensed under <a
+href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
+Commercial use requires a separate written licence from KTS Global
+(https://ktsglobal.live/). The accompanying Lean code is licensed under
+PolyForm Noncommercial 1.0.0.</p>
+</body>
+</html>

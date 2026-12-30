@@ -1,0 +1,145 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Compiling JacobsGeometry/Rays.lean
+Accepted JacobsGeometry/Rays
+Compiling JacobsGeometry/Clocks.lean
+Accepted JacobsGeometry/Clocks
+Compiling JacobsGeometry/Extension.lean
+Accepted JacobsGeometry/Extension
+Compiling JacobsGeometry/Direction.lean
+Accepted JacobsGeometry/Direction
+Compiling JacobsGeometry/Mirror.lean
+Accepted JacobsGeometry/Mirror
+Compiling JacobsGeometry.lean
+Accepted JacobsGeometry
+JacobsGeometry.clock_mono {v : ℝ → ℝ} (hv : ∀ (t : ℝ), 0 ≤ t → IntervalIntegrable v MeasureTheory.volume 0 t)
+  (hp : ∀ (x : ℝ), 0 ≤ x → 0 ≤ v x) : MonotoneOn (JacobsGeometry.travel v) (Set.Ici 0)
+'JacobsGeometry.clock_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.coverage {H : ℝ → ℝ} (hc : ContinuousOn H (Set.Ici 0)) (hz : H 0 = 0) (hm : MonotoneOn H (Set.Ici 0))
+  {T y : ℝ} (ht : 0 ≤ T) : (∃ t ∈ Set.Icc 0 T, H t = y ∨ -H t = y) ↔ |y| ≤ H T
+'JacobsGeometry.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.unlimited_iff {H : ℝ → ℝ} (hc : ContinuousOn H (Set.Ici 0)) (hz : H 0 = 0)
+  (hm : MonotoneOn H (Set.Ici 0)) :
+  (∀ (y : ℝ), ∃ t ≥ 0, H t = y ∨ -H t = y) ↔ Filter.Tendsto H Filter.atTop Filter.atTop
+'JacobsGeometry.unlimited_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.constant_travel (v t : ℝ) : JacobsGeometry.travel (fun x => v) t = v * t
+'JacobsGeometry.constant_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.speed_cap {v : ℝ → ℝ} {t M : ℝ} (ht : 0 ≤ t) (hi : IntervalIntegrable v MeasureTheory.volume 0 t)
+  (hb : ∀ x ∈ Set.Icc 0 t, v x ≤ M) : JacobsGeometry.travel v t ≤ M * t
+'JacobsGeometry.speed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.harmonic_travel {t : ℝ} (ht : 0 ≤ t) : JacobsGeometry.travel (fun x => 1 / (1 + x)) t = Real.log (1 + t)
+'JacobsGeometry.harmonic_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.squared_travel {t : ℝ} (ht : 0 ≤ t) : JacobsGeometry.travel (fun x => 1 / (1 + x) ^ 2) t = t / (1 + t)
+'JacobsGeometry.squared_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.squared_misses {t : ℝ} (ht : 0 ≤ t) : JacobsGeometry.travel (fun x => 1 / (1 + x) ^ 2) t < 1
+'JacobsGeometry.squared_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.harmonic_limit : Filter.Tendsto (JacobsGeometry.travel fun x => 1 / (1 + x)) Filter.atTop Filter.atTop
+'JacobsGeometry.harmonic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.squared_limit : Filter.Tendsto (JacobsGeometry.travel fun x => 1 / (1 + x) ^ 2) Filter.atTop (nhds 1)
+'JacobsGeometry.squared_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.finite_horizon {T t : ℝ} (ht : 0 ≤ t) (hT : t < T) :
+  JacobsGeometry.travel (fun x => 1 / (T - x)) t = Real.log T - Real.log (T - t)
+'JacobsGeometry.finite_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.every_distance_before {T r : ℝ} (hT : 0 < T) (hr : 0 ≤ r) :
+  ∃ t ∈ Set.Ico 0 T, JacobsGeometry.travel (fun x => 1 / (T - x)) t = r
+'JacobsGeometry.every_distance_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.radial_derivative.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : ℝ → E}
+  {v p : E} {t : ℝ} (hd : HasDerivAt X v t) (hn : X t ≠ p) :
+  HasDerivAt (fun s => ‖X s - p‖) (inner ℝ (X t - p) v / ‖X t - p‖) t
+'JacobsGeometry.radial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.turn_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (p : E)
+  {X V : ℝ → E} {a b : ℝ} (hab : a ≤ b) (hd : ∀ t ∈ Set.uIcc a b, HasDerivAt X (V t) t)
+  (hi : IntervalIntegrable V MeasureTheory.volume a b) : |dist (X b) p - dist (X a) p| ≤ ∫ (t : ℝ) in a..b, ‖V t‖
+'JacobsGeometry.turn_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.log_rate {G : ℝ → ℝ} {b t g : ℝ} (hb : 0 < b) (hp : 0 < G t) (hd : HasDerivAt G g t) :
+  HasDerivAt (fun x => Real.log (G x / b)) (g / G t) t
+'JacobsGeometry.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.log_scaling {G b : ℝ} (hg : 0 < G) (hb : 0 < b) (n : ℕ) :
+  Real.log (2 ^ n * G / b) - Real.log (G / b) = ↑n * Real.log 2 ∧
+    Real.log (G / 2 ^ n / b) - Real.log (G / b) = -(↑n * Real.log 2)
+'JacobsGeometry.log_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.log_expenditure {G V : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hp : ∀ t ∈ Set.uIcc a b, 0 < G t)
+  (hd : ∀ t ∈ Set.uIcc a b, HasDerivAt G (V t) t)
+  (hi : IntervalIntegrable (fun t => V t / G t) MeasureTheory.volume a b) :
+  |Real.log (G b) - Real.log (G a)| ≤ ∫ (t : ℝ) in a..b, |V t / G t|
+'JacobsGeometry.log_expenditure' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.scan_reflection (h : ℝ) :
+  1 - JacobsGeometry.scan h = JacobsGeometry.scan (-h) ∧ star (JacobsGeometry.scan h) = JacobsGeometry.scan (-h)
+'JacobsGeometry.scan_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.transverse_distance (z : ℂ) (h : ℝ) :
+  ‖z - JacobsGeometry.scan h‖ ^ 2 = (z.re - 1 / 2) ^ 2 + (z.im - h) ^ 2
+'JacobsGeometry.transverse_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.distance_minimum (z : ℂ) (h : ℝ) :
+  (z.re - 1 / 2) ^ 2 ≤ ‖z - JacobsGeometry.scan h‖ ^ 2 ∧
+    (‖z - JacobsGeometry.scan h‖ ^ 2 = (z.re - 1 / 2) ^ 2 ↔ h = z.im)
+'JacobsGeometry.distance_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.positive_half_zero {s : ℂ} (hs : 0 < s.re) : riemannZeta s = 0 ↔ completedRiemannZeta s = 0
+'JacobsGeometry.positive_half_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.strip_pair {z : ℂ} (hl : 0 < z.re) (hr : z.re < 1) : riemannZeta z = 0 ↔ riemannZeta (1 - z) = 0
+'JacobsGeometry.strip_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.paired_zeros (h : ℝ) :
+  riemannZeta (JacobsGeometry.scan h) = 0 ↔ riemannZeta (JacobsGeometry.scan (-h)) = 0
+'JacobsGeometry.paired_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.symmetric_off_line :
+  ∃ F,
+    (∀ (z : ℂ), F (1 - z) = F z) ∧
+      (∀ (z : ℂ), F (star z) = star (F z)) ∧
+        (∀ (h : ℝ), F (JacobsGeometry.scan h) ≠ 0) ∧ ∃ z, 0 < z.re ∧ z.re < 1 ∧ z.re ≠ 1 / 2 ∧ F z = 0
+'JacobsGeometry.symmetric_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.integrated_pair.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  {v : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (hi : IntervalIntegrable v MeasureTheory.volume 0 t)
+  (hv : ∀ x ∈ Set.Icc 0 t, 0 ≤ v x) :
+  have a := JacobsGeometry.point p u (JacobsGeometry.travel v t);
+  have b := JacobsGeometry.point p u (-JacobsGeometry.travel v t);
+  dist a p = JacobsGeometry.travel v t ∧
+    dist b p = JacobsGeometry.travel v t ∧
+      a - p + (b - p) = 0 ∧
+        (1 / 2) • (a + b) = p ∧
+          dist a b = 2 * JacobsGeometry.travel v t ∧
+            dist a p + dist b p = 2 * JacobsGeometry.travel v t ∧ ContinuousOn (JacobsGeometry.travel v) (Set.Icc 0 t)
+'JacobsGeometry.integrated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.integral_reach {v : ℝ → ℝ} (hv : ∀ (t : ℝ), 0 ≤ t → IntervalIntegrable v MeasureTheory.volume 0 t)
+  (hp : ∀ (x : ℝ), 0 ≤ x → 0 ≤ v x) :
+  (∀ (y : ℝ), ∃ t ≥ 0, JacobsGeometry.travel v t = y ∨ -JacobsGeometry.travel v t = y) ↔
+    Filter.Tendsto (JacobsGeometry.travel v) Filter.atTop Filter.atTop
+'JacobsGeometry.integral_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.polygon_length.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  (s : ℕ → ℝ) (hs : Monotone s) (n : ℕ) :
+  ∑ k ∈ Finset.range n, dist (JacobsGeometry.point p u (s (k + 1))) (JacobsGeometry.point p u (s k)) = s n - s 0
+'JacobsGeometry.polygon_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.line_metric.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  (s t : ℝ) : dist (JacobsGeometry.point p u s) (JacobsGeometry.point p u t) = |s - t|
+'JacobsGeometry.line_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.opposite_radii.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  {r : ℝ} (hr : 0 ≤ r) : dist (JacobsGeometry.point p u r) p = r ∧ dist (JacobsGeometry.point p u (-r)) p = r
+'JacobsGeometry.opposite_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.both_beyond.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  (B : ℝ) : ∃ r, 0 ≤ r ∧ B < dist (JacobsGeometry.point p u r) p ∧ B < dist (JacobsGeometry.point p u (-r)) p
+'JacobsGeometry.both_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.joint_motion.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  dist (JacobsGeometry.point p u a) (JacobsGeometry.point p u (-b)) = a + b ∧
+    JacobsGeometry.point p u a - p + (JacobsGeometry.point p u (-b) - p) = (a - b) • u ∧
+      (1 / 2) • (JacobsGeometry.point p u a + JacobsGeometry.point p u (-b)) = JacobsGeometry.point p u ((a - b) / 2)
+'JacobsGeometry.joint_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.equal_motion.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (hu : ‖u‖ = 1)
+  {r : ℝ} (hr : 0 ≤ r) :
+  JacobsGeometry.point p u r - p + (JacobsGeometry.point p u (-r) - p) = 0 ∧
+    (1 / 2) • (JacobsGeometry.point p u r + JacobsGeometry.point p u (-r)) = p ∧
+      dist (JacobsGeometry.point p u r) (JacobsGeometry.point p u (-r)) = 2 * r ∧
+        dist (JacobsGeometry.point p u r) p + dist (JacobsGeometry.point p u (-r)) p = 2 * r
+'JacobsGeometry.equal_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.rebase.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (p u : E) (x a : ℝ) :
+  JacobsGeometry.point (JacobsGeometry.point p u a) u (x - a) = JacobsGeometry.point p u x
+'JacobsGeometry.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.change_of_radius.{u_1} {E : Type u_1} [NormedAddCommGroup E] (p x y : E) :
+  |dist x p - dist y p| ≤ dist x y
+'JacobsGeometry.change_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.overlap {A B a b : ℝ} (hab : A ≤ B) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  (∃ x, A - a ≤ x ∧ x ≤ A + a ∧ B - b ≤ x ∧ x ≤ B + b) ↔ B - A ≤ a + b
+'JacobsGeometry.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.facing_meet {A B v w t : ℝ} (h : 0 < v + w) : A + v * t = B - w * t ↔ t = (B - A) / (v + w)
+'JacobsGeometry.facing_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+JacobsGeometry.two_centres {F : ℝ → ℝ} {a b : ℝ} (ha : ∀ (x : ℝ), F (2 * a - x) = F x)
+  (hb : ∀ (x : ℝ), F (2 * b - x) = F x) (x : ℝ) : F (x + 2 * (b - a)) = F x
+'JacobsGeometry.two_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 37 named theorems checked; axiom lists within allowed set.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="serif" font-size="17" role="img" aria-label="Two endpoints move equal distances L(t) in opposite directions from a fixed origin P">
+<rect width="800" height="400" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b2a41"/></marker></defs>
+<g stroke="#1b2a41" stroke-width="2"><line x1="40" y1="50" x2="760" y2="50" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<line x1="400" y1="50" x2="400" y2="300" stroke="#888" stroke-dasharray="4 4"/><circle cx="400" cy="50" r="5"/>
+<g fill="#1b2a41" text-anchor="middle"><text x="400" y="30">P</text><text x="70" y="30">direction -u</text><text x="730" y="30">direction u</text><text x="200" y="30">available line</text></g>
+<line x1="300" y1="115" x2="500" y2="115" stroke="#a5782f" stroke-width="3"/><circle cx="400" cy="115" r="5"/><circle cx="300" cy="115" r="5"/><circle cx="500" cy="115" r="5"/>
+<g fill="#1b2a41" text-anchor="middle"><text x="300" y="103">X-(t1)</text><text x="500" y="103">X+(t1)</text><text x="450.0" y="139">L(t1)</text><text x="350.0" y="139">L(t1)</text></g>
+<text x="20" y="120" fill="#1b2a41">t1</text>
+<line x1="200" y1="190" x2="600" y2="190" stroke="#a5782f" stroke-width="3"/><circle cx="400" cy="190" r="5"/><circle cx="200" cy="190" r="5"/><circle cx="600" cy="190" r="5"/>
+<g fill="#1b2a41" text-anchor="middle"><text x="200" y="178">X-(t2)</text><text x="600" y="178">X+(t2)</text><text x="500.0" y="214">L(t2)</text><text x="300.0" y="214">L(t2)</text></g>
+<text x="20" y="195" fill="#1b2a41">t2</text>
+<line x1="100" y1="265" x2="700" y2="265" stroke="#a5782f" stroke-width="3"/><circle cx="400" cy="265" r="5"/><circle cx="100" cy="265" r="5"/><circle cx="700" cy="265" r="5"/>
+<g fill="#1b2a41" text-anchor="middle"><text x="100" y="253">X-(t3)</text><text x="700" y="253">X+(t3)</text><text x="550.0" y="289">L(t3)</text><text x="250.0" y="289">L(t3)</text></g>
+<text x="20" y="270" fill="#1b2a41">t3</text>
+<g fill="#1b2a41" text-anchor="middle"><text x="400" y="340">distance between endpoints 2L(t); midpoint stays at P</text><text x="400" y="372">combined displacement zero; total movement 2L(t), positive once L(t) &gt; 0</text></g></svg>
