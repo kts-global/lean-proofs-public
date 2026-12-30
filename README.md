@@ -1,4 +1,4 @@
-# KTS Global · Lean 4 · Navier–Stokes research packages
+# KTS Global · Lean 4 mathematical proof repository
 
 Research packages published by KTS Global. None is a claimed solution of a Clay Millennium Problem, and none has Clay Institute recognition or independent specialist review.
 
