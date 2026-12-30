@@ -1,0 +1,13 @@
+theorem,statement,lean_declarations,proof_scope,assumptions,remaining_hand_argument,prior_mathematics
+A,Line isometry,line_metric; opposite_radii; both_beyond,Formal,Unit direction in a real normed space,None,Classical norm facts
+B,Bidirectional identities,joint_motion; equal_motion; constant_travel,Formal,"a,b >= 0",Inverse reading is by hand,Classical vector algebra
+C,Realised outward length,clock_mono; polygon_length; integrated_pair,Formal except supremum step,"v >= 0, interval integrable",Supremum over partitions,Classical arc length
+D,Two-sided reach iff divergence,coverage; unlimited_iff; integral_reach; harmonic_*; squared_*,Formal,Continuous monotone clock from 0,Different clocks on each side,Intermediate value theorem
+E,Finite horizon and arrival times,speed_cap; finite_horizon; every_distance_before,Formal,"T > 0, 0 <= t < T",General power threshold,Improper integrals; finite-time escape
+F,Radial projection and distance bound,radial_derivative; change_of_radius; turn_bound,Formal,Inner product space off centre; complete space for integral bound,"Angle formula, deficit identity, spirals",Reverse triangle inequality
+G,Change of origin,rebase; line_metric,Formal,Same unit direction,None,Affine reparametrisation
+H,Two reflection centres give a period,two_centres,Formal,Both invariances for all x,Constancy remark,Composition of reflections
+I,Overlap and encounter,overlap; facing_meet,Formal,"Ordered centres, radii >= 0, v+w > 0",Meeting histories,Interval intersection
+J,Critical-line zero pairing,scan_reflection; positive_half_zero; strip_pair; paired_zeros,"Formal, from Mathlib functional equation",0 < Re z < 1,None,Riemann functional equation (DLMF 25.4)
+K,Transverse distance,transverse_distance; distance_minimum; symmetric_off_line,Formal,"Any complex z, real h",Second polynomial example,Elementary complex geometry
+L,Logarithmic scaling and variation,log_rate; log_scaling; log_expenditure,Formal,"G > 0, differentiable, integrable ratio",Doubling counts and budgets,Fundamental theorem of calculus
